@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Axion Print Layout for Windows</title>
+<meta name="description" content="Arrange artwork on a sheet and get it ready to print. Download Axion Print Layout for Windows.">
+<link rel="icon" href="assets/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#030821;--paper:#fff;--mist:#eef1f8;--blue:#0a5cff;--violet:#8a00f5;--cyan:#00d8ff}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font:16px/1.65 Sora,system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+.w{max-width:1080px;margin:auto;padding:0 24px}
+header .w{display:flex;justify-content:space-between;align-items:center;height:84px}
+header img{width:150px;display:block}
+nav a{color:var(--ink);text-decoration:none;margin-left:28px;font-size:14px}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;padding-top:48px;padding-bottom:88px}
+h1{font-size:clamp(36px,5.4vw,60px);line-height:1.08;letter-spacing:-.03em}
+h2{font-size:30px;letter-spacing:-.02em;margin-bottom:28px}
+h3{font-size:18px}
+.lead{margin:22px 0 30px;max-width:46ch;color:#465072}
+.btn{display:inline-block;background:var(--ink);color:#fff;padding:16px 30px;border-radius:6px;text-decoration:none;font-weight:600;border-bottom:4px solid var(--blue)}
+.btn:hover{background:var(--blue);border-color:var(--violet)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--violet);outline-offset:3px}
+small{display:block;margin-top:12px;color:#5d6685}
+.board{background:var(--mist);padding:32px;border-radius:14px}
+.sheet{position:relative;aspect-ratio:210/297;max-width:320px;margin:auto;background:#fff;padding:22px;box-shadow:0 24px 50px -28px #03082166;display:grid;gap:8px}
+.sheet div{border:1px dashed #9aa6c8;display:grid;place-items:center;min-height:0;min-width:0;overflow:hidden}
+.sheet img{width:70%;height:70%;object-fit:contain}
+.ctl{display:flex;justify-content:center;gap:8px;margin-top:20px;flex-wrap:wrap}
+.ctl button{font:600 14px Sora,sans-serif;padding:8px 16px;border:1px solid #c5cce2;background:#fff;border-radius:99px;cursor:pointer;color:var(--ink)}
+.ctl button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+section{padding:76px 0}
+.alt{background:var(--mist)}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:36px}
+.cols div{border-top:3px solid var(--blue);padding-top:18px}
+.cols p{color:#465072;margin-top:8px}
+ol{padding-left:22px;max-width:62ch}
+li{margin-bottom:14px}
+.get{background:var(--ink);color:#fff;text-align:center}
+.get img{width:110px}
+.get h2{margin:18px 0 24px}
+.get .btn{background:#fff;color:var(--ink);border-color:var(--cyan)}
+.get small{color:#aab3d6}
+footer{padding:28px 0;font-size:13px;color:#5d6685}
+@media(max-width:800px){.hero,.cols{grid-template-columns:1fr}nav a:not(:last-child){display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* colour theme from the logo */
+:root{--ink:#f2f4ff;--paper:#0a0b2e;--mist:#141552;--blue:#0a6cff;--violet:#b100f5}
+body{background:linear-gradient(160deg,#08103a 0%,#0d0a35 40%,#24085a 75%,#0a1450 100%)}
+.lead,.cols p,small,footer,.get small{color:#c3c8f5}
+h1{background:linear-gradient(90deg,#00e5ff,#3d8bff 45%,#d35cff);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:6px}
+h2{color:#5fe3ff}
+.btn,.get .btn{background:linear-gradient(90deg,#0066ff,#8a00f5 65%,#c400e8);color:#fff;border:0;box-shadow:0 10px 30px -8px #8a00f5}
+.btn:hover{filter:brightness(1.15)}
+a:focus-visible,button:focus-visible{outline-color:#00e5ff}
+.board{background:linear-gradient(140deg,#00c8ff,#0a4cff 45%,#8a00f5 80%,#e22cf5)}
+.sheet{box-shadow:0 24px 50px -20px #000a}
+.ctl button{background:#0a0b2ecc;border-color:#ffffff55;color:#fff}
+.ctl button[aria-pressed=true]{background:#fff;color:#0a0b2e;border-color:#fff}
+.alt{background:linear-gradient(90deg,#00c8ff1f,#8a00f533)}
+.cols div{border-top:0;padding:24px;border-radius:10px;background:linear-gradient(160deg,#0a6cff3d,#b100f52e)}
+.get{background:linear-gradient(120deg,#004bd6,#4b08c9 55%,#9b00c4)}
+.get h2{color:#fff}
+.get .btn{background:#0a0b2e}
+/* feedback */
+.fb{max-width:620px}
+.fb p.lead{margin-top:0}
+form{display:grid;gap:16px}
+label,legend{font-size:14px;font-weight:600;display:block;margin-bottom:6px}
+input[type=text],input[type=email],select,textarea{width:100%;font:inherit;color:#fff;background:#0a0b2e99;border:1px solid #ffffff44;border-radius:8px;padding:12px 14px}
+select option{color:#0a0b2e}
+textarea{min-height:130px;resize:vertical}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #00e5ff;outline-offset:2px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+fieldset{border:0;padding:0}
+.rate{display:flex;gap:8px}
+.rate input{position:absolute;opacity:0}
+.rate span{display:grid;place-items:center;width:46px;height:46px;border:1px solid #ffffff55;border-radius:99px;cursor:pointer;font-weight:600;background:#0a0b2e99}
+.rate input:checked+span{background:#fff;color:#0a0b2e;border-color:#fff}
+.rate input:focus-visible+span{outline:3px solid #00e5ff;outline-offset:2px}
+.hp{position:absolute;left:-9999px}
+form button{justify-self:start;border:0;cursor:pointer;font:600 16px Sora,sans-serif}
+form button:disabled{opacity:.6;cursor:wait}
+#fbmsg{min-height:1.6em;font-weight:600}
+@media(max-width:800px){.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="w"><a href="#"><img src="assets/logo.png" alt="Axion"></a><nav><a href="#features">Features</a><a href="#install">How to install</a><a href="#feedback">Feedback</a><a href="#download">Download</a></nav></div></header>
+<main>
+<div class="w hero">
+  <div>
+    <h1>Lay out your prints and fill every sheet</h1>
+    <p class="lead">Axion Print Layout is a Windows tool for arranging artwork on a page before you send it to the printer.</p>
+    <a class="btn dl" href="https://github.com/axionnewtechnology/Print-Layout-Tool/releases/latest/download/Axion-Print-Layout-Tool-Setup-1.0.0.exe">Download for Windows</a>
+    <small>.exe installer</small>
+  </div>
+  <div class="board">
+    <div class="sheet" id="sheet" aria-label="Layout preview"></div>
+    <div class="ctl" role="group" aria-label="Copies per sheet">
+      <button data-c="1" data-r="1">1 up</button><button data-c="2" data-r="2">4 up</button><button data-c="2" data-r="4">8 up</button><button data-c="3" data-r="5">15 up</button>
+    </div>
+  </div>
+</div>
+<section class="alt" id="features"><div class="w">
+  <h2>Made for everyday print jobs</h2>
+  <div class="cols">
+    <div><h3>Arrange on the page</h3><p>Place your artwork on the sheet and see the layout before printing.</p></div>
+    <div><h3>Repeat copies</h3><p>Fit several copies on one sheet to use less paper.</p></div>
+    <div><h3>Print ready</h3><p>Set up the page once, then send it to your printer.</p></div>
+  </div>
+</div></section>
+<section id="install"><div class="w">
+  <h2>How to install</h2>
+  <ol>
+    <li>Download the installer using the button on this page.</li>
+    <li>Open the downloaded .exe file.</li>
+    <li>If Windows SmartScreen appears, choose <b>More info</b>, check the file name, then choose <b>Run anyway</b>.</li>
+    <li>Follow the installer steps and open Axion Print Layout.</li>
+  </ol>
+</div></section>
+<section id="feedback"><div class="w fb">
+  <h2>Send us your feedback</h2>
+  <p class="lead">Found a bug or want a new feature? Tell us. We read every message.</p>
+  <form id="fbform" novalidate>
+    <div class="two">
+      <div><label for="fname">Name (optional)</label><input type="text" id="fname" name="name" autocomplete="name"></div>
+      <div><label for="femail">Email (optional)</label><input type="email" id="femail" name="email" autocomplete="email"></div>
+    </div>
+    <div><label for="ftype">Type</label><select id="ftype" name="type"><option>Feedback</option><option>Bug report</option><option>Feature request</option></select></div>
+    <fieldset><legend>How would you rate it? (1 = poor, 5 = great)</legend>
+      <div class="rate"><label><input type="radio" name="rating" value="1"><span>1</span></label><label><input type="radio" name="rating" value="2"><span>2</span></label><label><input type="radio" name="rating" value="3"><span>3</span></label><label><input type="radio" name="rating" value="4"><span>4</span></label><label><input type="radio" name="rating" value="5"><span>5</span></label></div>
+    </fieldset>
+    <div><label for="fmsg">Your message</label><textarea id="fmsg" name="message" required></textarea></div>
+    <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button class="btn" type="submit">Send feedback</button>
+    <p id="fbmsg" role="status" aria-live="polite"></p>
+  </form>
+</div></section>
+<section class="get" id="download"><div class="w">
+  <img src="assets/mark.png" alt="">
+  <h2>Get Axion Print Layout</h2>
+  <a class="btn dl" href="https://github.com/axionnewtechnology/Print-Layout-Tool/releases/latest/download/Axion-Print-Layout-Tool-Setup-1.0.0.exe">Download for Windows</a>
+  <small>Downloads the latest release</small>
+</div></section>
+</main>
+<footer><div class="w">© 2026 Axion. All rights reserved.</div></footer>
+<script>
+const sheet = document.getElementById("sheet");
+const buttons = document.querySelectorAll(".ctl button");
+function layout(b) {
+  const c = +b.dataset.c, r = +b.dataset.r;
+  sheet.style.gridTemplate = `repeat(${r},minmax(0,1fr)) / repeat(${c},minmax(0,1fr))`;
+  sheet.innerHTML = '<div><img src="assets/mark.png" alt=""></div>'.repeat(c * r);
+  buttons.forEach(x => x.setAttribute("aria-pressed", x === b));
+}
+buttons.forEach(b => b.onclick = () => layout(b));
+layout(buttons[1]);
+
+// Feedback form: create a free form at formspree.io and paste its URL here
+const FORM_URL = "https://formspree.io/f/YOUR_FORM_ID";
+const fb = document.getElementById("fbform"), note = document.getElementById("fbmsg");
+fb.addEventListener("submit", async e => {
+  e.preventDefault();
+  const btn = fb.querySelector("button");
+  if (!fb.message.value.trim()) { note.textContent = "Please write a message first."; fb.message.focus(); return; }
+  if (FORM_URL.includes("YOUR_FORM_ID")) { note.textContent = "Feedback form is not set up yet."; return; }
+  btn.disabled = true; note.textContent = "Sending…";
+  try {
+    const r = await fetch(FORM_URL, { method: "POST", body: new FormData(fb), headers: { Accept: "application/json" } });
+    if (!r.ok) throw 0;
+    fb.reset(); note.textContent = "Thank you! Your feedback was sent.";
+  } catch { note.textContent = "Sorry, it didn’t send. Please try again."; }
+  btn.disabled = false;
+});
+</script>
+</body>
+</html>
